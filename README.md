@@ -19,9 +19,17 @@ server {
     server_name example.com;
 
     error_page 404 /404.html;
-    location = /404.html {
+    error_page 500 502 503 504 /Stopped.html;
+
+    location ~ ^/(404|Stopped)\.html$ {
         root /var/www/error-pages;
         internal;
     }
 }
+```
+
+## 本地预览
+
+```bash
+python -m http.server 8080
 ```
